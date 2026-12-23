@@ -1,0 +1,21 @@
+{
+  "name": "antigravity-research-kit",
+  "displayName": "Antigravity Research Kit",
+  "version": "1.0.0",
+  "description": "Open-source research workflow suite for a single Google Antigravity setup: strict global rules, 10 research and writing skills, 6 lifecycle hooks, and vector figure checks.",
+  "author": {
+    "name": "Konoyo",
+    "url": "https://github.com/Konoyo-014"
+  },
+  "homepage": "https://github.com/Konoyo-014/antigravity-research-kit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Konoyo-014/antigravity-research-kit"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run a deep literature survey and extract data and compute recipes for this research topic",
+    "Initialize AGENTS.md, work/SPEC.md, and work/HANDOFF.md for this project",
+    "Audit this LaTeX manuscript with paper-deep-check and verify all BibTeX entries online"
+  ]
+}

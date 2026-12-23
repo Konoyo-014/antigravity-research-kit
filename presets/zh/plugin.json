@@ -1,0 +1,21 @@
+{
+  "name": "antigravity-research-kit",
+  "displayName": "Antigravity Research Kit (中文)",
+  "version": "1.0.0",
+  "description": "面向单个 Google Antigravity 的开源科研套装：全局核心规则、10 个学术研究与写作技能、6 个生命周期钩子与矢量图表检查工具。",
+  "author": {
+    "name": "Konoyo",
+    "url": "https://github.com/Konoyo-014"
+  },
+  "homepage": "https://github.com/Konoyo-014/antigravity-research-kit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Konoyo-014/antigravity-research-kit"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "按照 deep-literature-survey 技能帮我梳理这个方向近三年的核心文献与数据配方",
+    "初始化当前项目的 AGENTS.md、work/SPEC.md 和 work/HANDOFF.md",
+    "使用 paper-deep-check 对当前论文草稿做并发细则检查与引用核实"
+  ]
+}
