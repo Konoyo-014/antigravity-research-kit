@@ -1,17 +1,19 @@
-# Non-Paper Writing Formats
+# Non-Paper Writing Genres Reference
 
-## Short Sync to Collaborators or Advisors (Chat / Email)
+Beyond formal papers and weekly reports, four everyday genres each adapt tone to the actual reader:
 
-Write 3–5 complete, plain sentences: state the headline result or concrete blocker first, note what was verified today, and end with the next experiment or single decision needed. Skip filler greetings and background recaps.
+## Short Sync to Collaborators or Advisors (WeChat, Slack, or Email)
 
-## Public Explainer (Blog / Social Post)
+Finish in 3 to 5 complete, plain sentences: lead with the core result or concrete blocker, note what finished verification today, and close with the next experiment planned or the single decision needed. Drop polite filler and long background setup.
 
-Open with one concrete visual, audio, or speed comparison an outsider can picture immediately. Keep equations minimal, explain the core idea through ordinary physical intuition, and link the real-world demo prominently.
+## Public Explainer Short Post (X, Blog, or Newsletter Intro)
 
-## Proposals and Technical Review Docs
+Open the very first sentence with the most intuitive visual, audio, or speed comparison to pull outsiders right in. Keep equations sparse, explain the core idea through ordinary physical intuition, and place the real in-the-wild demo link front and center.
 
-Establish three facts solidly: why the approach scales with data and compute, where prior approaches hit physical or data limits, and which parallel fallback routes exist if the primary path stalls.
+## Grant Proposals and Technical Design Reviews
 
-## Presentation Slide Copy
+Nail three points solidly: why the approach grows stronger as data and compute scale up, where prior methods physically or data-wise hit a wall, and which parallel viable fallback paths exist if the primary route runs into trouble. Never pile up slogans.
 
-Give each slide one clear takeaway and write the title as a conclusion sentence (not "Results", and never append status badges like "Done"). Keep body text concise (usually <= 8 lines) and put detailed narration in speaker notes.
+## Presentation and Talk Slide Copy (with Slide Tools or Native PPT)
+
+One core conclusion per slide, written straight as a conclusion-sentence title instead of empty headers like "Experiment Results", and never append status badges like "Done" after every title. Keep slide text minimal (usually <= 8 lines), fonts crisp, and figures free of tiny clutter; move detailed explanations and transitions into speaker notes instead of pasting paper paragraphs onto slides. Check every word afterward to strip AI-sounding phrases and formulaic slogan headers.

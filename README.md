@@ -10,7 +10,7 @@ An open-source research workflow kit designed for a **single Google Antigravity*
 
 ```mermaid
 flowchart LR
-    Main["Main Antigravity Session"] --> Rules["rules/AGENTS.md (< 24 KB)"]
+    Main["Main Antigravity Session"] --> Rules["rules/AGENTS.md"]
     Main --> Skills["10 On-Demand Skills"]
     Main --> Hooks["6 Lifecycle Hooks (Python stdlib)"]
     Skills --> Research["Parallel research subagents (literature, 8-batch audits, blind review)"]

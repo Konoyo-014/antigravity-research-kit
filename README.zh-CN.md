@@ -10,7 +10,7 @@
 
 ```mermaid
 flowchart LR
-    Main["Antigravity 主会话"] --> Rules["rules/AGENTS.md（< 24 KB）"]
+    Main["Antigravity 主会话"] --> Rules["rules/AGENTS.md"]
     Main --> Skills["10 个按需加载技能"]
     Main --> Hooks["6 个生命周期钩子（Python 标准库）"]
     Skills --> Research["并行 research 子代理（文献、8 批细则核查、隔离盲审）"]

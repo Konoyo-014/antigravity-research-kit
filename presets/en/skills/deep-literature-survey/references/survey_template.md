@@ -1,21 +1,21 @@
-# Literature Survey Template
+# Literature Survey Document Structure
 
-Structure `work/survey.md` directly into these four sections without an empty introductory summary:
+When writing survey results into `work/survey.md`, jump straight into these four parts with no empty opening summary:
 
-## 1. Problem Origin and Recent Evolution
+## 1. Problem Origin and Three-Year Evolution Thread
 
-Explain the line of work in plain language that a researcher from an adjacent field can follow on first reading: how early approaches solved the problem, where compute, data, or modeling hit a ceiling, and which two or three changes moved the field forward. Include a short table naming exactly what each change replaced.
+Using plain language a peer from another field can read once and understand, explain the origin and development of this line of work: how people originally solved the problem, where compute, data, or modeling got stuck, and which two or three crucial changes pushed the field a big step forward. Include a concise evolution table showing exactly which link of the previous generation each key change replaced.
 
-## 2. Core Paper Comparison
+## 2. Key Metric Comparison of Representative Works
 
-| Work & Year | Venue / Link | Backbone & Core Idea | Data Scale & Sources | Compute | Benchmark Scores (exact protocol) | Real Weaknesses |
+| Work & Year | Venue / Link | Backbone & Core Method | Data Scale & Sources | Compute Config | Public Benchmark Score (State Protocol) | Actual Weaknesses |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Example | `arXiv:xxxx.xxxxx` | ... | ... | ... | ... | ... |
 
-## 3. End-to-End Mechanism Walkthroughs
+## 3. Concrete Mechanism Walkthroughs (One Sample End-to-End)
 
-Pick 2 to 3 representative approaches and trace one concrete input through each: raw input, intermediate dimensions or representations, and why that step resolves the previous failure mode.
+Pick the 2 to 3 most representative ideas and walk one concrete input sample through each from start to finish: what the raw input looks like, what dimensions or representations emerge after key modules, and why that change gets around the earlier flaw.
 
-## 4. Open Gaps and Feasible Directions
+## 4. Unsolved Gaps and Viable Directions
 
-List 2 to 3 genuine unsolved problems, including the minimum data scale, GPU budget, and external baselines required to test each credibly.
+List 2 to 3 real hard problems existing literature has not solved yet, and state clearly what scale of data, how many GPUs, and which external baselines are required to verify them.

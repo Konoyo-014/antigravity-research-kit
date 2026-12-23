@@ -1,42 +1,49 @@
 ---
 name: paper-figure-studio
-description: >-
-  科研论文与技术汇报的多候选矢量出图、排版与视觉验收工作流。在单个 Antigravity 内通过并行子代理绘制多个候选方案，配合内置 image-generator、程序几何检查脚本 figcheck.py 与拼图脚本 sheet.py，完成双视角视觉审看。
+description: 科研论文与技术汇报的画图、排版与视觉验收工作流。结合多候选矢量出图思路、版面字体与 OKLab 配色规范以及科研页面布局要求，在单个 Antigravity 内支持交互选图与 /goal 无人值守模式，执行程序几何检查与双视角视觉审看。
 ---
 
 # 科研图表制作与视觉检查
 
-论文和汇报里的图表最怕三件事：满图密密麻麻的小字；方法主框图省略了核心创新点；图画完没渲染出来检查，放进双栏论文后碰字、遮挡、越界或者数字跟正文对不上。本工作流参考 [PaperDraw](https://github.com/xzx34/PaperDraw)（Apache 2.0）的多候选思路，完全在单个 Antigravity 环境内运行。
+论文和汇报里的图表最怕三件事：一是满图密密麻麻的小字和乱七八糟的文字标签，放大了还是看不清；二是方法主框图画得太粗糙或者省略了核心创新点，外行根本看不出我们到底做了什么；三是图画完自己根本没渲染出来肉眼检查，放进双栏论文之后碰字、遮挡、越界或者数字跟正文对不上。本工作流参考 [PaperDraw](https://github.com/xzx34/PaperDraw)（Apache 2.0）的多候选矢量绘图思路，结合科研图表排版要求，完全在单个 Antigravity 环境内运行。
 
 ## 字体、配色与版面要求
 
-图表正文字体避开 Arial、Helvetica 和 TeX Gyre Heros，默认统一使用 `Lexend`、`Roboto Serif`、`Optima` 或者 `Avenir Heavy`。按最终双栏或者单栏排版的实际物理尺寸计算，图里最小的字号不低于 `7pt`（注释尽量在 `8pt` 到 `9pt` 之间），线条最细不低于 `0.4pt`。
+图表正文字体不要用 Arial、Helvetica 和 TeX Gyre Heros，默认统一使用 `Lexend`、`Roboto Serif`、`Optima` 或者 `Avenir Heavy`。按最终双栏或者单栏排版的实际物理尺寸来算，图里最小的字号绝不能低于 `7pt`（图内注释尽量在 `8pt` 到 `9pt` 之间），线条最细不能低于 `0.4pt`。
 
-配色使用基于 `OKLab` 感知均匀色阶的多层次调色板（主对比色控制在 2 到 3 组，辅助背景线用低饱和度灰色）。不同子图不要机械重复同一种柱状图或者折线图，数据允许时结合箱线加散点、密度分布带加均值线、误差阴影带或者小提琴组合图，同时保留全局统计和样本级原始分布。
+配色要克制、层次分明，用基于 `OKLab` 感知均匀色阶的多层次调色板（主对比色控制在 2 到 3 组，辅助背景线用低饱和度灰色），不要把刺眼的纯 RGB 原色硬拼在一起。
 
-论文和报告表格禁止画竖线，统一用淡色交替行底纹和 `booktabs` 横线，可在关键指标列旁附带内嵌微柱状条（micro-bars）。
+同一篇论文里的不同子图，不要机械重复同一种柱状图或者折线图。只要数据允许，尽量结合箱线加散点、密度分布带加均值线、误差阴影带或者小提琴组合图，既展示全局统计趋势，也把样本级的原始分布留给读者看。
 
-导出图之前，按目标期刊或者会议的真实柱宽设定物理尺寸（单栏通常在 `3.25 in` 到 `3.45 in` 之间，双栏通栏通常在 `6.75 in` 到 `7.0 in` 之间），直接按真实尺寸导出，不要靠 `\includegraphics[scale=...]` 硬缩。需要精致插画或者透明背景图标时，调用内置 `image-generator` 子代理生成，不要手写粗糙的 `<svg>` `path`。
+论文和报告表格绝对不要画竖线。统一用淡色交替行底纹和 `booktabs` 横线，在关键指标列旁边附带内嵌微柱状条（micro-bars），让读者扫一眼就能看出方法之间的差距，不用一位一位核对小数点。
 
-## 单个 Antigravity 多候选出图流程
+导出图之前，按目标期刊或者会议的真实柱宽设定好物理尺寸（单栏通常在 `3.25 in` 到 `3.45 in` 之间，双栏通栏通常在 `6.75 in` 到 `7.0 in` 之间），直接按真实尺寸导出，不要靠 `\includegraphics[scale=...]` 硬缩把字全缩糊。图里的文字保持简洁，只放真正帮读者理解的标签；图注用平实清楚的话写明图里画了什么、顺着哪个方向读、应当看出什么核心结论。如果架构图或者示意图画得太丑，或者包含普通矢量代码画不精细的插画元素，直接调内置 `image-generator` 子代理重新画简洁干净的插画素材，不要自己手写粗糙的 `<svg>` `path`。
 
-详细脚本用法见 [图表工具手册](references/figure_workflow.md)。
+## 两种出图模式
 
-### 对话交互选图模式
+本工作流附带的几何检查与拼图脚本放在本技能 `scripts/` 目录下，完整命令行用法和目录说明见 [图表工具执行手册](references/figure_workflow.md)。
+
+### 我在对话里交互选图时（默认用于重要主图）
+
+打磨架构总览图（Teaser 或者 Pipeline）以及核心实验对比图时，按下面四步走：
 
 1. 在项目目录里新建 `work/figures/<fig_name>/`，放好真实数据文件或者草图要求。
-2. 并行调用 2 到 4 个 `invoke_subagent(TypeName="self")` 作为独立候选绘制者，各自输出独立的 HTML/SVG/matplotlib 源稿与矢量 PDF（例如 `candidate_a/figure.pdf`、`candidate_b/figure.pdf`）。
-3. 运行 `scripts/sheet.py grid work/figures/<fig_name>/sheet.png A=candidate_a/figure.pdf B=candidate_b/figure.pdf ...`，用 `read_file` 展示给用户挑选，或复制到桌面 / `work/exports/`。
-4. 用户选定方向后精修一轮，用 `scripts/sheet.py compare` 生成前后对比图 `before-after.png`，最终保存独立矢量 PDF 与 3 倍分辨率高清 PNG。
+2. 并行派出 2 到 4 个 `invoke_subagent(TypeName="self")` 作为独立候选绘制者，各自走完 `generate -> render -> check -> fix`，输出独立矢量 PDF（例如 `candidate_a/figure.pdf`、`candidate_b/figure.pdf`），需要的插画或者透明背景图标统一交给内置 `image-generator` 子代理生成。
+3. 用 `scripts/sheet.py grid` 把候选方案拼成一张 `sheet.png`，通过 `read_file` 发给我或者复制到 `~/Desktop`、`work/exports/` 让我挑。
+4. 我选定方向后再做一轮精细打磨，用 `scripts/sheet.py compare` 输出前后对比图 `before-after.png`，最终保存独立矢量 PDF 和 3 倍分辨率高清 PNG。
 
-### `/goal` 无人值守出图模式
+### `/goal` 无人值守后台出图时
 
-1. 并行生成多个候选方案并合成 `sheet.png`。
-2. 调用独立评审子代理（`invoke_subagent(TypeName="research")` 或 `self`）使用 `read_file` 查看 `sheet.png`，按信息清晰度、字号层级、数据真实性和零遮挡选出最优候选，并列出具体修改清单。
-3. 完成一轮精修后重新渲染并复跑几何检查。
-4. 将 `sheet.png` 与 `before-after.png` 保存到 `work/figures/<fig_name>/` 或桌面方便回来核对。
+长任务在后台自主推进、我不在现场选图时，按下面四步走：
+
+1. 并行跑出多个候选草图并用 `scripts/sheet.py grid` 拼成 `sheet.png`。
+2. 调用独立评审子代理（`invoke_subagent(TypeName="research")` 或 `self`）使用 `read_file` 查看 `sheet.png`，按信息清晰度、字号层级、数据真实性和零遮挡选出最优候选，并列出一轮具体的修改清单。
+3. 按清单完成这一轮精修，再重跑程序几何检查。
+4. 把 `sheet.png` 和 `before-after.png` 放到 `work/figures/<fig_name>/` 或者 `~/Desktop`，方便我回来一眼核对。
 
 ## 交付前必须通过两项检查
 
-1. 程序几何检查：运行 `python3 scripts/figcheck.py <figure.pdf>`，确认退出零报错，没有任何禁用字体、小于 `7pt` 的文字、低于 `0.4pt` 的细线、文字碰撞重叠或者越界裁切。
-2. 双视角视觉审看：主会话用 `read_file` 查看渲染后的 3 倍分辨率 PNG，再派一个全新上下文子代理独立用 `read_file` 审看同一张 PNG，核查核心创新点是否画清楚、箭头方向是否与正文一致、图例是否盖住数据点。发现问题先修再重渲染。
+不管哪张图（包括论文编译完成后的整页 PDF），交付给我之前必须先完成下面两项实测检查：
+
+1. 程序几何检查：运行 `scripts/figcheck.py <figure.pdf>`，确认退出零报错，没有任何小于 `7pt` 的文字、低于 `0.4pt` 的细线、文字碰撞重叠、越界裁切或者禁用字体。
+2. 双视角视觉审看：主会话用 `read_file` 亲眼看导出后的 3 倍分辨率 PNG，再派一个全新上下文的独立子代理用 `read_file` 审看同一张 PNG，核查方法框图有没有把核心创新点画清楚、箭头连线方向有没有跟正文说反、图例有没有盖住数据点、双栏放进去有没有挤成一团。发现问题先修再重渲染，不要把带着明显排版毛病的图交给我。

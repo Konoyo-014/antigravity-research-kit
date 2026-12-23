@@ -1,33 +1,33 @@
 # LaTeX Detail Rules for Research Papers
 
-Check these four groups after every draft or `.tex` edit:
+After finishing a draft or modifying `.tex`, check every item across these four groups:
 
-## Conciseness and Precision
+## Expression Tightness and Precision
 
-Cut filler phrases: write `because` instead of `due to the fact that`, and delete empty signposting such as `it is worth noting that`, `we can observe that`, and `as shown in Table X, we can see that`.
+Strip extra filler words and roundabout phrasing: write `because` instead of `due to the fact that`, and delete empty phrases such as `it is worth noting that`, `we can observe that`, and `as shown in Table X, we can see that`.
 
-Match claim breadth strictly to experimental tables. Before claiming "outperforms all baselines" or "universally effective", verify every dataset and metric; otherwise state exactly where the method leads and where it ties or trails.
+Claim breadth depends strictly on what experimental tables support. Before writing "significantly outperforms all baselines" or "universally effective", check whether every dataset and metric truly leads; if it leads only on some metrics, state plainly under which conditions it leads and on which metrics it ties.
 
-Separate correlation from causation. Without a controlled intervention, do not describe correlations as causal mechanisms.
+Strictly separate correlation from causation. Keep ablations distinct from correlational analyses; without a strict intervention experiment, never write a correlation as a causal mechanism.
 
-## Symbols, Equations, and Terminology
+## Symbols, Equations, and Terminology Consistency
 
-Use one spelling and one symbol for each quantity, hyperparameter, or module across text, figures, tables, and appendices.
+Use only one spelling and one symbol for the same physical quantity, hyperparameter, or module name across the whole paper (body, figures, tables, and appendices); never swap words merely to avoid repetition.
 
-Expand non-standard abbreviations on first use. Introduce an abbreviation only when the concept appears at least three times; otherwise write the full phrase.
+Expand non-standard abbreviations on first use. Write concepts appearing only once or twice in full; introduce an abbreviation only when used repeatedly three or more times.
 
-Use `\text{...}` for textual subscripts inside math mode and punctuate displayed equations as part of the surrounding English sentence.
+Use `\text{...}` for textual subscripts inside inline and displayed equations to distinguish them from math variables, and follow normal English sentence punctuation (comma or period) at the end of displayed equations.
 
-## Figures, Tables, and Layout
+## Figures, Tables, and Layout Discipline
 
-When citing `\ref{fig:...}` or `\ref{tab:...}`, state in one sentence the main takeaway the reader should extract instead of writing only "see Figure 2".
+Every time the body cites `\ref{fig:...}` or `\ref{tab:...}`, do not stop at "see Figure 2"; state in one sentence upfront the core conclusion the reader should draw from that figure or table.
 
-Format tables with `booktabs` (`\toprule`, `\midrule`, `\bottomrule`) and zero vertical rules. Highlight the proposed row with subtle `\rowcolor`, bold the best score, underline the second best, and label metric direction (`↑` / `↓`) and units in headers.
+Format all tables with `booktabs` (`\toprule`, `\midrule`, `\bottomrule`) and zero vertical rules. Shade the core proposed method row lightly with `\rowcolor`, bold the best score, underline the second best, and state metric direction (`↑` or `↓`) and units in headers.
 
-Never hard-code figure or table numbers or raw URLs; use `\ref`, `\cref`, and `\eqref`. Remove all `TODO` and `FIXME` draft notes.
+Never hard-code figure/table numbers or leave bare links; use `\ref`, `\cref`, and `\eqref` for all cross-references. Leave zero uncleaned `TODO` or `FIXME` draft comments in body text or footnotes.
 
-## Typography, Citations, and Build Hygiene
+## Fonts, Citations, and Compilation Hygiene
 
-Check build logs for zero `Undefined reference`, zero `Undefined citation`, and zero `Overfull \hbox` wider than `10pt`.
+Check the build log for zero `Undefined reference`, zero `Undefined citation`, and zero severe `Overfull \hbox` wider than `10pt` (fix hyphenation or table width when present).
 
 Use LaTeX quotes `` ``...'' ``, em-dashes `---`, en-dashes `--` for numeric ranges, and `\times` for multiplication instead of the letter `x`.

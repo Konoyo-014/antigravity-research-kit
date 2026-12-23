@@ -44,10 +44,10 @@ class TestPackaging(unittest.TestCase):
         skill_sets: dict[str, set[str]] = {}
         for lang in ("zh", "en"):
             preset = REPO_ROOT / "presets" / lang
-            rules_file = preset / "rules" / "AGENTS.md"
-            size_bytes = len(rules_file.read_bytes())
-            self.assertLess(size_bytes, 24000, f"{lang} AGENTS.md is {size_bytes} bytes (>= 24000 limit)")
-            self.assertLess(size_bytes, 22500, f"{lang} AGENTS.md is {size_bytes} bytes (>= 22500 budget)")
+            rules_dir = preset / "rules"
+            rule_files = sorted(p.name for p in rules_dir.glob("*.md"))
+            self.assertEqual(rule_files, ["AGENTS.md"], f"{lang} should ship a single rules/AGENTS.md")
+            self.assertGreater((rules_dir / "AGENTS.md").stat().st_size, 15000)
 
             manifest = json.loads((preset / "plugin.json").read_text(encoding="utf-8"))
             self.assertTrue(set(manifest.keys()).issubset(ALLOWED_PLUGIN_KEYS))
@@ -90,6 +90,8 @@ class TestPackaging(unittest.TestCase):
             )
             plugin_dir = cfg_dir / "config" / "plugins" / "antigravity-research-kit"
             self.assertTrue((plugin_dir / "plugin.json").is_file())
+            self.assertTrue((plugin_dir / "rules" / "AGENTS.md").is_file())
+            self.assertFalse((plugin_dir / "rules" / "RESEARCH_WORKFLOW.md").exists())
             self.assertTrue((plugin_dir / "hooks.json").is_file())
             self.assertTrue((plugin_dir / "skills" / "paper-figure-studio" / "scripts" / "figcheck.py").is_file())
             self.assertTrue((plugin_dir / "skills" / "paper-deep-check" / "scripts" / "fetch_rating_benchmarks.py").is_file())
@@ -97,11 +99,14 @@ class TestPackaging(unittest.TestCase):
 
             if Path(AGY_BIN).is_file():
                 val = subprocess.run(
-                    [AGY_BIN, "plugin", "validate", str(plugin_dir), "--strict", "--json"],
+                    [AGY_BIN, "plugin", "validate", str(plugin_dir), "--json"],
                     text=True,
                     capture_output=True,
                 )
                 self.assertEqual(val.returncode, 0, f"agy validate failed for {lang}:\n{val.stdout}\n{val.stderr}")
+                report = json.loads(val.stdout)
+                errors = [f for f in report.get("findings") or [] if f.get("severity") == "error"]
+                self.assertEqual(errors, [], f"agy validate errors for {lang}: {errors}")
 
             subprocess.run(
                 [

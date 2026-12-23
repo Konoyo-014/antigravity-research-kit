@@ -47,6 +47,12 @@ def uninstall_global(config_dir: Path, dry_run: bool) -> None:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         for skill_name in manifest.get("skills") or []:
             remove_dir_if_exists(cfg / "skills" / skill_name, dry_run)
+        for rule_name in manifest.get("rules") or []:
+            rule_path = cfg / "rules" / rule_name
+            if rule_path.exists():
+                if not dry_run:
+                    rule_path.unlink()
+                print(f"[uninstall] removed: {rule_path}")
         if not dry_run:
             manifest_path.unlink()
         print(f"[uninstall] removed: {manifest_path}")
